@@ -1,0 +1,25 @@
+<button id="scanBtn">スタンプを探す</button>
+<p id="status"></p>
+<script>
+  const scanBtn = document.getElementById("scanBtn");
+  const status = document.getElementById("status");
+
+  scanBtn.addEventListener("click", async () => {
+    try {
+      const device = await navigator.bluetooth.requestDevice({
+        acceptAllDevices: true
+      });
+
+      // 検出したデバイス名を表示
+      status.textContent = `発見: ${device.name}`;
+
+      // もし "shop1" ならスタンプGET！
+      if (device.name.includes("shop1")) {
+        status.textContent += " → スタンプ獲得！";
+      }
+
+    } catch (error) {
+      status.textContent = "エラー: " + error;
+    }
+  });
+</script>
